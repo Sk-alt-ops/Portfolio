@@ -1,6 +1,0 @@
-Django==4.2.10
-django-allauth
-Pillow
-python-decouple
-gunicorn
-requests
