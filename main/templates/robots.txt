@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /register/
 
-Sitemap: {{ site_url }}/sitemap.xml
+Sitemap: https://sulimankhan.vercel.app/sitemap.xml
