@@ -49,3 +49,11 @@ def sitemap_xml(request):
                       content_type='application/xml; charset=utf-8')
     response['Cache-Control'] = 'public, max-age=3600'
     return response
+
+
+def google_verification(request):
+    """Serve Google Search Console HTML ownership verification token."""
+    response = render(request, 'google829d5691c651d3a0.html',
+                      content_type='text/plain; charset=utf-8')
+    response['Cache-Control'] = 'public, max-age=3600'
+    return response
