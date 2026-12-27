@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,31 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-w-9(-_0pefgx904fe)_1cdupvz0c!xk&c_69*1ptk3)k1u#jt6'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-w-9(-_0pefgx904fe)_1cdupvz0c!xk&c_69*1ptk3)k1u#jt6',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Set DJANGO_DEBUG=False in production so errors never leak to visitors or crawlers.
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = ["*"]
+# Comma-separated list of production domains, e.g. DJANGO_ALLOWED_HOSTS=example.com,www.example.com
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('DJANGO_ALLOWED_HOSTS', '*').split(',')
+    if host.strip()
+]
+
+# SEO: public origin of the live site, e.g. SITE_URL=https://your-domain.com
+# Used for canonical URLs, Open Graph, JSON-LD, robots.txt and sitemap.xml.
+SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
+
+# Google Search Console HTML verification token (content only, not the full meta tag).
+GOOGLE_SITE_VERIFICATION = os.environ.get('GOOGLE_SITE_VERIFICATION', '')
+
+# Respect HTTPS forwarding when deployed behind a proxy/load balancer.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # Application definition

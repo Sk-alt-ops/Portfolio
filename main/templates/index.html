@@ -4,9 +4,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suliman Khan | Junior Python Developer</title>
-  <meta name="description" content="Portfolio of Suliman Khan, a Junior Python Developer and Computer Science graduate skilled in Python, Django, Django REST Framework, and SQL.">
+  <title>Suliman Khan | Junior Python &amp; Django Developer</title>
+  <meta name="description" content="Suliman Khan is a Junior Python Developer and BS Computer Science graduate from Abdul Wali Khan University Mardan, skilled in Python, Django, Django REST Framework, and SQL.">
+  <meta name="author" content="Suliman Khan">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#f7f4ec">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {% if google_site_verification %}
+  <meta name="google-site-verification" content="{{ google_site_verification }}">
+  {% endif %}
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Suliman Khan Portfolio">
+  <meta property="og:title" content="Suliman Khan | Junior Python &amp; Django Developer">
+  <meta property="og:description" content="Portfolio of Suliman Khan, a Junior Python Developer and Computer Science graduate building web applications with Python, Django, and SQL.">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Suliman Khan | Junior Python &amp; Django Developer">
+  <meta name="twitter:description" content="Portfolio of Suliman Khan, a Junior Python Developer and Computer Science graduate building web applications with Python, Django, and SQL.">
+
+  <!-- Structured data: helps Google identify the person behind this site -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "{{ site_url|escapejs }}/#person",
+        "name": "Suliman Khan",
+        "url": "{{ site_url|escapejs }}/",
+        "jobTitle": "Junior Python Developer",
+        "description": "Computer Science graduate from Abdul Wali Khan University Mardan focused on Python, Django, Django REST Framework, and backend web development.",
+        "email": "mailto:mailtosulimankhan@gmail.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Abdul Wali Khan University Mardan"
+        },
+        "knowsAbout": [
+          "Python",
+          "Django",
+          "Django REST Framework",
+          "Object-Oriented Programming",
+          "SQL",
+          "MySQL",
+          "SQLite",
+          "Backend Web Development"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/suliman-khan-54236825a/",
+          "https://github.com/Sk-alt-ops"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "{{ site_url|escapejs }}/#website",
+        "url": "{{ site_url|escapejs }}/",
+        "name": "Suliman Khan | Python Developer Portfolio",
+        "inLanguage": "en",
+        "author": { "@id": "{{ site_url|escapejs }}/#person" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="icon" href="{% static 'assets/favicon.svg' %}" type="image/svg+xml">
   <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
