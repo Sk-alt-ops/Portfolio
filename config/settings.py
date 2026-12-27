@@ -39,7 +39,7 @@ ALLOWED_HOSTS = [
 
 # SEO: public origin of the live site, e.g. SITE_URL=https://your-domain.com
 # Used for canonical URLs, Open Graph, JSON-LD, robots.txt and sitemap.xml.
-SITE_URL = os.environ.get('SITE_URL', '').rstrip('/')
+SITE_URL = os.environ.get('SITE_URL', 'https://sulimankhan.vercel.app').rstrip('/')
 
 # Google Search Console HTML verification token (content only, not the full meta tag).
 GOOGLE_SITE_VERIFICATION = os.environ.get('GOOGLE_SITE_VERIFICATION', '')
